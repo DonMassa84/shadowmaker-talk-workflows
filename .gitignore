@@ -1,0 +1,16 @@
+logs/.md
+logs/.txt
+*.secret
+*.env
+.env
+secrets/
+private/
+akten/
+behoerden_originale/
+gesundheit/
+*.pdf
+*.png
+*.jpg
+*.jpeg
+*.mp4
+*.webm

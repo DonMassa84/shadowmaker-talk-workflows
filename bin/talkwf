@@ -1,0 +1,80 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+
+BASE="${SHADOWMAKER_BASE:-$HOME/shadowmaker_control_center}"
+TARGET="$BASE/workflows/talk_communication"
+TEMPLATES="$TARGET/templates"
+LOGS="$TARGET/logs"
+TS="$(date +%Y%m%d_%H%M%S)"
+
+cmd="${1:-help}"
+
+case "$cmd" in
+path)
+echo "$TARGET"
+;;
+
+new)
+mkdir -p "$LOGS"
+OUT="$LOGS/${TS}_talk_briefing.md"
+cp "$TEMPLATES/01_TALK_Gespraechsbriefing.md" "$OUT"
+echo "[OK] Neues Gesprächsbriefing erstellt:"
+echo "$OUT"
+;;
+
+email)
+mkdir -p "$LOGS"
+OUT="$LOGS/${TS}_email_check.md"
+cp "$TEMPLATES/04_Email_Vor_Senden_Check.md" "$OUT"
+echo "[OK] Neuer E-Mail-Check erstellt:"
+echo "$OUT"
+;;
+
+repair)
+mkdir -p "$LOGS"
+OUT="$LOGS/${TS}_reparatur.md"
+cp "$TEMPLATES/05_Reparatur_Workflow.md" "$OUT"
+echo "[OK] Reparatur-Workflow erstellt:"
+echo "$OUT"
+;;
+
+review)
+mkdir -p "$LOGS"
+OUT="$LOGS/${TS}_wochenkontrolle.md"
+cp "$TEMPLATES/07_Wochenkontrolle_Kommunikation.md" "$OUT"
+echo "[OK] Wochenkontrolle erstellt:"
+echo "$OUT"
+;;
+
+log)
+LOG="$LOGS/communication_log.csv"
+mkdir -p "$LOGS"
+[[ -f "$LOG" ]] || echo "Datum,Kontakt,Kontext,Ziel,Ergebnis,Naechster_Schritt,Frist,Score_1_bis_5" > "$LOG"
+echo "$LOG"
+;;
+
+doctor)
+echo "==== TALKWF DOCTOR ===="
+echo "Target: $TARGET"
+[[ -d "$TARGET" ]] && echo "[OK] Target existiert" || echo "[FEHLT] Target fehlt"
+[[ -d "$TEMPLATES" ]] && echo "[OK] Templates existieren" || echo "[FEHLT] Templates fehlen"
+[[ -f "$TEMPLATES/01_TALK_Gespraechsbriefing.md" ]] && echo "[OK] Haupttemplate vorhanden" || echo "[FEHLT] Haupttemplate fehlt"
+[[ -f "$LOGS/communication_log.csv" ]] && echo "[OK] Log vorhanden" || echo "[HINWEIS] Log fehlt noch"
+;;
+
+help|*)
+cat <<HELP
+Shadowmaker TALK Workflows
+
+Befehle:
+
+talkwf path Zielordner anzeigen
+talkwf new Neues Gesprächsbriefing erstellen
+talkwf email Neuen E-Mail-vor-Senden-Check erstellen
+talkwf repair Reparatur-Workflow erstellen
+talkwf review Wochenkontrolle erstellen
+talkwf log Pfad zur CSV-Kommunikationslog anzeigen
+talkwf doctor Installation prüfen
+HELP
+;;
+esac
