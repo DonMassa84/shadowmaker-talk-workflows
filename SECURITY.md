@@ -1,20 +1,30 @@
+# Security Policy
 
-Security Rules
+## Local-first boundary
 
-Dieses Repo darf keine privaten Rohdaten enthalten.
+`DonMassa84/shadowmaker-talk-workflows` contains only sanitized source code and documentation. Private operational evidence remains local.
 
-Nicht committen:
+## Never commit
 
-Passwörter
-Tokens
-API Keys
-Aktenzeichen
-Gesundheitsdaten
-Kontoauszüge
-Jobcenter-Originaldokumente
-Mietverträge
-private PDFs
-private Screenshots
-E-Mail-Archive
+- passwords, API keys, access tokens or credentials
+- private PDFs, emails, screenshots or message archives
+- identity, authority, housing, finance or health documents
+- raw local agent state, sessions, logs or vector databases
+- absolute local filesystem paths
+- unsanitized training data or USB contents
 
-Nur sanitized Templates und Workflow-Dokumentation.
+## Hugging Face
+
+Only dedicated synthetic exports may be uploaded. A fine-grained token must be limited to the intended repository and must never be stored in Git, documentation, logs or shell history.
+
+## Required check
+
+Before publishing or opening a release:
+
+```bash
+bash scripts/repo-agent-check.sh
+git diff --check
+git status --short
+```
+
+Human review is required before every external publication.
